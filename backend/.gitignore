@@ -1,0 +1,9 @@
+node_modules/
+.env
+uploads/
+dataset/
+*.pdf
+seed.js
+debug-pdf.js
+.DS_Store
+dist/
