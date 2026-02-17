@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+openai
+selenium
+webdriver-manager
+beautifulsoup4
+lxml
+python-dotenv
+pydantic
+requests
