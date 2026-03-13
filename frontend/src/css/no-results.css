@@ -1,0 +1,35 @@
+/* No Results State */
+.no-results {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 2rem;
+    border: 1px dashed #e2e8f0;
+    margin-top: 2rem;
+}
+
+.dark .no-results {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.no-results h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.dark .no-results h3 {
+    color: #f1f5f9;
+}
+
+.no-results p {
+    color: #64748b;
+    font-size: 1.05rem;
+}
+
+.dark .no-results p {
+    color: #94a3b8;
+}
