@@ -55,8 +55,7 @@ const ResetPassword = () => {
                 <section className="login-hero">
                     <div className="hero-contents">
                         <div className="hero-logo">
-                            <span className="material-symbols-outlined">work_history</span>
-                            <span className="hero-logo-text">CareerSphere</span>
+                            <img src="/Logo.png" alt="CareerSphere" style={{ height: '72px', width: 'auto' }} />
                         </div>
                     </div>
 

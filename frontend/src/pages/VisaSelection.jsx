@@ -147,6 +147,16 @@ const VisaSelection = () => {
                         ))}
                     </div>
 
+                    {/* Visa Legal Disclaimer */}
+                    <div className="visa-legal-note">
+                        <span className="material-symbols-outlined" style={{ fontSize: '16px', verticalAlign: 'middle' }}>info</span>
+                        {' '}CareerSphere does not provide immigration legal advice. All visa sponsorship information is for guidance only.
+                        Please verify with the official{' '}
+                        <a href="https://www.gov.uk/check-employer-skilled-worker-visa" target="_blank" rel="noopener noreferrer">
+                            UK Government Skilled Worker visa sponsor register
+                        </a>.
+                    </div>
+
                     {/* Navigation Buttons */}
                     <div className="navigation-sectionss">
                         <button

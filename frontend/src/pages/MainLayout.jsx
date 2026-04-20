@@ -84,14 +84,14 @@ const MainLayout = ({ children }) => {
 
       <footer className="login-footer">
         <div className="footer-left">
-          <span className="footer-logo">Career Sphere</span>
+          <img src="/Logo.png" alt="CareerSphere" style={{ height: '40px', width: 'auto' }} />
         </div>
         <div className="footer-links">
           <a href="#" className="footer-link">About Us</a>
           <a href="#" className="footer-link">Privacy Policy</a>
-          <a href="#" className="footer-link">Terms of Service</a>
+          <a href="/terms" className="footer-link">Terms of Service</a>
         </div>
-        <p className="footer-copyright">© 2026 Career Sphere. All rights reserved.</p>
+        <p className="footer-copyright">© 2026 CareerSphere. All rights reserved.</p>
       </footer>
     </>
   );

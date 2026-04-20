@@ -1,3 +1,5 @@
+import os
+import shutil
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
@@ -6,44 +8,56 @@ from bs4 import BeautifulSoup
 from urllib.parse import urljoin, urlparse
 import time
 
-# ========================================
-# CONFIGURATION
-# ========================================
-# Set to True to see the browser window, False to run in background
 HEADLESS_MODE = True
 
 
-def scrape_website(website):
-    """Scrape website using local Chrome browser."""
-    print("Launching Chrome browser...")
-    
-    # Configure Chrome options
+def _get_chrome_options():
+    """Build Chrome options, using system chromium on Railway if available."""
     chrome_options = Options()
-    
+
+    chrome_bin = (
+        os.environ.get("CHROME_BIN")
+        or shutil.which("chromium")
+        or shutil.which("chromium-browser")
+        or shutil.which("google-chrome")
+    )
+    if chrome_bin:
+        chrome_options.binary_location = chrome_bin
+
     if HEADLESS_MODE:
-        chrome_options.add_argument("--headless")  # Run in background
-    
+        chrome_options.add_argument("--headless=new")
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
     chrome_options.add_argument("--disable-gpu")
     chrome_options.add_argument("--window-size=1920,1080")
-    chrome_options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-    
-    # Automatically download and use correct ChromeDriver
-    service = Service(ChromeDriverManager().install())
-    driver = webdriver.Chrome(service=service, options=chrome_options)
-    
+    chrome_options.add_argument(
+        "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    )
+    return chrome_options
+
+
+def _get_chrome_service():
+    """Return a Chrome Service, preferring system chromedriver over webdriver-manager."""
+    driver_path = os.environ.get("CHROMEDRIVER_PATH") or shutil.which("chromedriver")
+    if driver_path:
+        return Service(driver_path)
+    return Service(ChromeDriverManager().install())
+
+
+def scrape_website(website):
+    """Scrape website using Chrome browser."""
+    print("Launching Chrome browser...")
+
+    driver = webdriver.Chrome(service=_get_chrome_service(), options=_get_chrome_options())
+
     try:
         print(f"Navigating to {website}...")
         driver.get(website)
-        
-        # Wait for page to load
         time.sleep(3)
-        
         print("Scraping page content...")
         html = driver.page_source
-        return html, website  # Return both HTML and base URL
-        
+        return html, website
     finally:
         driver.quit()
         print("Browser closed")
@@ -53,18 +67,10 @@ def scrape_single_job(job_url):
     """Simplified scrape specifically for single job pages."""
     if not job_url or job_url == "null":
         return None
-        
+
     print(f"--- Deep scraping: {job_url}")
-    
-    chrome_options = Options()
-    if HEADLESS_MODE:
-        chrome_options.add_argument("--headless")
-    chrome_options.add_argument("--no-sandbox")
-    chrome_options.add_argument("--disable-dev-shm-usage")
-    chrome_options.add_argument("--window-size=1280,720")
-    
-    service = Service(ChromeDriverManager().install())
-    driver = webdriver.Chrome(service=service, options=chrome_options)
+
+    driver = webdriver.Chrome(service=_get_chrome_service(), options=_get_chrome_options())
     
     try:
         driver.get(job_url)

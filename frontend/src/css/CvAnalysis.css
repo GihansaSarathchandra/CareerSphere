@@ -965,3 +965,38 @@
     justify-content: center;
   }
 }
+/* Upload Disclaimer */
+.upload-disclaimer {
+  font-size: 0.78rem;
+  color: #64748b;
+  text-align: center;
+  margin: 8px 0 4px;
+  line-height: 1.5;
+  max-width: 380px;
+}
+
+/* AI Disclaimer Banner */
+.ai-disclaimer-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.ai-disclaimer-banner .material-symbols-outlined {
+  font-size: 18px;
+  color: #0ea5e9;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ai-disclaimer-banner p {
+  margin: 0;
+}

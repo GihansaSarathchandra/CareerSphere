@@ -74,8 +74,7 @@ const Signup = () => {
         <section className="login-hero">
           <div className="hero-contents">
             <div className="hero-logo">
-              <span className="material-symbols-outlined">work_history</span>
-              <span className="hero-logo-text">CareerSphere</span>
+              <img src="/Logo.png" alt="CareerSphere" style={{ height: '72px', width: 'auto' }} />
             </div>
           </div>
 
@@ -95,7 +94,7 @@ const Signup = () => {
           </div>
 
           <div className="hero-footer">
-            <a href="#" className="footer-link">Terms of Service</a>
+            <a href="/terms" className="footer-link">Terms of Service</a>
             <a href="#" className="footer-link">Privacy Policy</a>
             <a href="#" className="footer-link">Support</a>
           </div>
@@ -180,7 +179,7 @@ const Signup = () => {
                     required
                   />
                   <label htmlFor="terms" className="remember-label">
-                    By signing up, I agree to the <a href="#" className="terms-link">Terms & Conditions</a> and <a href="#" className="terms-link">Privacy Policy</a>.
+                    By signing up, I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" className="terms-link">Terms & Conditions</a> and <a href="#" className="terms-link">Privacy Policy</a>.
                   </label>
                 </div>
               </div>

@@ -94,8 +94,7 @@ const Login = () => {
         <section className="login-hero">
           <div className="hero-contents">
             <div className="hero-logo">
-              <span className="material-symbols-outlined">work_history</span>
-              <span className="hero-logo-text">CareerSphere</span>
+              <img src="/Logo.png" alt="CareerSphere" style={{ height: '72px', width: 'auto' }} />
             </div>
           </div>
 
@@ -116,7 +115,7 @@ const Login = () => {
           </div>
 
           <div className="hero-footer">
-            <a href="#" className="footer-link">Terms of Service</a>
+            <a href="/terms" className="footer-link">Terms of Service</a>
             <a href="#" className="footer-link">Privacy Policy</a>
             <a href="#" className="footer-link">Support</a>
           </div>

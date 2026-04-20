@@ -26,6 +26,7 @@ import Resources from './pages/Resources';
 import SampleCVs from './pages/SampleCvs';
 import SavedJobs from './pages/SavedJobs';
 import Signup from './pages/Signup';
+import TermsAndConditions from './pages/TermsAndConditions';
 import VisaSelection from './pages/VisaSelection';
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot" element={<Forgot />} />
         <Route path="/reset-password/:resetToken" element={<ResetPassword />} />
+        <Route path="/terms" element={<TermsAndConditions />} />
 
         {/* Public Pages with MainLayout */}
         <Route path="/*" element={

@@ -467,3 +467,23 @@
     justify-content: center;
   }
 }
+/* Visa Legal Note */
+.visa-legal-note {
+  font-size: 0.8rem;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.visa-legal-note a {
+  color: #2D5A4C;
+  text-decoration: underline;
+}
+
+.visa-legal-note a:hover {
+  color: #1a3830;
+}

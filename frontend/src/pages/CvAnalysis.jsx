@@ -223,6 +223,10 @@ const CVAnalysis = () => {
             <p className="upload-description">
               Drag and drop your resume here or click to browse.
             </p>
+            <p className="upload-disclaimer">
+              Your CV will be processed by OpenAI API (a third-party service). By uploading, you acknowledge this.
+              All feedback is <strong>advisory only</strong> — not a professional assessment.
+            </p>
             <button className="upload-button" disabled={loading}>
               {loading ? 'Analyzing...' : 'Browse Files'}
             </button>
@@ -435,6 +439,15 @@ const CVAnalysis = () => {
               </div>
             )}
 
+          </div>
+
+          <div className="ai-disclaimer-banner">
+            <span className="material-symbols-outlined">info</span>
+            <p>
+              CV scores and feedback are generated using a combination of automated rules and AI (OpenAI API).
+              Results are <strong>advisory recommendations only</strong> and are not a professional or definitive assessment.
+              CareerSphere <strong>cannot guarantee employment outcomes</strong>.
+            </p>
           </div>
 
         </main>

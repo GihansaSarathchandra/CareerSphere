@@ -388,6 +388,14 @@ const MockInterview = () => {
               Let's Get Started →
             </button>
             <p className="welcome-note">Takes about 10–15 minutes · Free · No sign-up required</p>
+            <div className="ai-disclaimer-banner">
+              <span className="material-symbols-outlined">info</span>
+              <p>
+                Interview questions and feedback are generated using AI (OpenAI API) and NLP-based scoring.
+                Results are <strong>advisory only</strong> and are not a professional assessment.
+                CareerSphere <strong>cannot guarantee employment outcomes</strong>.
+              </p>
+            </div>
           </div>
         </div>
       )}
